@@ -182,7 +182,10 @@ export function GoogleDriveVsDropboxPage() {
 
   return (
     <>
-      <SEO title={title} description={description} path={path} />
+      <SEO title={title} description={description} path={path}
+        searchTitle="Dropbox vs Google Drive: File Sync or Better Collaboration?"
+        searchDescription="Google Drive is the better pick for shared documents and more free storage. Dropbox stands out for file sync and Linux support. See which fits your setup."
+      />
       {schemas.map((schema, index) => (
         <script
           key={index}

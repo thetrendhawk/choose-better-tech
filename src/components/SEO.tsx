@@ -16,7 +16,7 @@ const SEO_SLOTS = [
   "twitter-description"
 ] as const;
 
-export function SEO(props: SeoConfig) {
+export function SEO(props: SeoConfig & { searchTitle?: string; searchDescription?: string }) {
   const { canonicalUrl, description, ogType, pageTitle, robots } = buildSeo(props);
 
   useLayoutEffect(() => {
@@ -32,8 +32,8 @@ export function SEO(props: SeoConfig) {
 
   return (
     <>
-      <title data-seo-slot="title">{pageTitle}</title>
-      <meta data-seo-slot="description" name="description" content={description} />
+      <title data-seo-slot="title">{props.searchTitle ?? pageTitle}</title>
+      <meta data-seo-slot="description" name="description" content={props.searchDescription ?? description} />
       {canonicalUrl ? <link data-seo-slot="canonical" rel="canonical" href={canonicalUrl} /> : null}
       <meta data-seo-slot="robots" name="robots" content={robots} />
       <meta data-seo-slot="og-title" property="og:title" content={pageTitle} />
