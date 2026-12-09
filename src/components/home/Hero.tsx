@@ -1,4 +1,5 @@
 import { ArrowRight, BookOpen, CheckCircle2, Eye, SearchCheck, ShieldCheck, Workflow } from "lucide-react";
+import { trackEvent } from "../../utils/analytics";
 import { Link } from "react-router-dom";
 import { comparisonGroups, reviewGroups } from "../../data/contentIndexes";
 import { featuredGuides } from "../../data/home";
@@ -60,6 +61,11 @@ export function Hero() {
             <p className="mb-5 text-sm font-semibold uppercase tracking-wide text-brand-700">Software choices, made clearer</p>
             <h1 className="max-w-3xl text-5xl font-bold tracking-normal text-slate-950 sm:text-6xl">Make Better Software Decisions</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-700">Honest reviews, practical comparisons, and beginner-friendly guides to help you choose software with confidence.</p>
+            <nav aria-label="Start with a question" className="mt-6 flex flex-wrap gap-2">
+              {[["Do I need a VPN?","/are-vpns-worth-it"],["Choose a password manager","/password-managers"],["Remove my info from data brokers","/tools/data-removal-service-selector"]].map(([label, path]) => (
+                <Link key={path} to={path} onClick={() => trackEvent("home_choice_click", { destination: path })} className="inline-flex min-h-11 items-center rounded-md border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-brand-700 hover:underline focus-visible:outline focus-visible:outline-2">{label}</Link>
+              ))}
+            </nav>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonAnchor href="#guides">Explore Guides <ArrowRight aria-hidden="true" className="ml-2" size={18} /></ButtonAnchor>
               <ButtonLink to="/about/how-we-review-software" variant="secondary">How We Review Software</ButtonLink>
